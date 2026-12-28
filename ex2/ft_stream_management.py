@@ -10,6 +10,10 @@ def archive_text(text: str):
     return "\n".join(ligne + "#" for ligne in text.split("\n"))
 
 
+def print_error(*args, **kwargs):
+    print("[STDERR]", *args, file=sys.stderr, **kwargs)
+
+
 def main() -> None:
     print("=== Cyber Archives Recovery & Preservation ===")
     text = ""
@@ -30,8 +34,9 @@ def main() -> None:
             print("---\n")
             print(archived)
             print("\n---")
-
-        title = input("Enter new file name (or empty):")
+        sys.stdout.write("Enter new file name (or empty):")
+        sys.stdout.flush()
+        title = sys.stdin.readline().rstrip("\n")
         if title == "":
             print("Not saving data.")
         else:
@@ -41,13 +46,13 @@ def main() -> None:
             print(f"Data saved in file ’{title}’.")
             f.close()
     except InputError as error:
-        print(error, file=sys.stderr)
+        print_error(error)
     except FileNotFoundError as error:
-        print(f"Error opening file '{sys.argv[1]}': {error}", file=sys.stderr)
+        print_error(f"Error opening file '{sys.argv[1]}': {error}")
     except PermissionError as error:
-        print(f"Error opening file '{sys.argv[1]}: {error}", file=sys.stderr)
+        print_error(f"Error opening file '{sys.argv[1]}: {error}")
     except Exception as error:
-        print(error, file=sys.stderr)
+        print_error(error)
 
 
 if __name__ == "__main__":
